@@ -290,12 +290,12 @@ fn main() {
 
     // Step 5: Establish the trade relationship from Alice to Bob.
     // Because TradesWith is symmetric, this also adds (TradesWith, Alice) to Bob.
-    alice.add((TradesWith::id(), bob));
+    alice.add((TradesWith, bob));
 
     // Step 6: Verify that the relationship exists in both directions.
     // .has() checks if a component or relationship is present.
-    println!("Alice trades with Bob? {}", alice.has((TradesWith::id(), bob))); // true
-    println!("Bob trades with Alice? {}", bob.has((TradesWith::id(), alice))); // true
+    println!("Alice trades with Bob? {}", alice.has((TradesWith, bob))); // true
+    println!("Bob trades with Alice? {}", bob.has((TradesWith, alice))); // true
 
     // Expected output:
     // Alice trades with Bob? true
